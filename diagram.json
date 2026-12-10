@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Smart Water Tank IoT Team (Blynk Edition)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultra", "top": -160, "left": 120, "attrs": { "distance": "100" } },
+    { "type": "wokwi-dht22", "id": "dht", "top": -160, "left": -120, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 180, "left": -260, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledG", "top": 270, "left": 140, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledY", "top": 270, "left": 200, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledR", "top": 270, "left": 260, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "rG", "top": 205, "left": 140, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rY", "top": 205, "left": 200, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rR", "top": 205, "left": 260, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 80, "left": 330, "attrs": { "volume": "0.5" } },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 180, "left": 370, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-resistor", "id": "rPump", "top": 275, "left": 450, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledPump", "top": 340, "left": 450, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "ultra:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "ultra:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "ultra:TRIG", "esp:5", "green", [ "v0" ] ],
+    [ "ultra:ECHO", "esp:18", "blue", [ "v0" ] ],
+
+    [ "dht:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht:SDA", "esp:15", "green", [ "v0" ] ],
+
+    [ "ldr:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "ldr:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ldr:AO", "esp:34", "orange", [ "v0" ] ],
+
+    [ "esp:25", "rG:1", "green", [ "v0" ] ],
+    [ "rG:2", "ledG:A", "green", [ "v0" ] ],
+    [ "ledG:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:26", "rY:1", "gold", [ "v0" ] ],
+    [ "rY:2", "ledY:A", "gold", [ "v0" ] ],
+    [ "ledY:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:27", "rR:1", "red", [ "v0" ] ],
+    [ "rR:2", "ledR:A", "red", [ "v0" ] ],
+    [ "ledR:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:14", "bz:2", "magenta", [ "h-15", "v-45", "h385" ] ],
+    [ "bz:1", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "relay:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay:IN", "esp:13", "cyan", [ "v0" ] ],
+    [ "relay:COM", "esp:3V3", "red", [ "v0" ] ],
+    [ "relay:NO", "rPump:1", "cyan", [ "v0" ] ],
+    [ "rPump:2", "ledPump:A", "blue", [ "v0" ] ],
+    [ "ledPump:C", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
